@@ -1,0 +1,106 @@
+<!DOCTYPE HTML>
+<!DOCTYPE html>
+<html>
+<head>
+	<title>SISTEMA OPERATIVO</title>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<link rel="stylesheet" href="assets/css/main.css" />
+	<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	<style>
+		#tabla-contactos {
+			display: none;
+			margin: 20px auto;
+			width: 80%;
+			border-collapse: collapse;
+			background: #fff;
+			color: #000;
+		}
+		#tabla-contactos th, #tabla-contactos td {
+			border: 1px solid #ccc;
+			padding: 8px;
+			text-align: left;
+		}
+	</style>
+</head>
+<body class="is-preload">
+	<div id="wrapper">
+		<div id="bg"></div>
+		<div id="overlay"></div>
+		<div id="main">
+
+			<!-- Header -->
+			<header id="header">
+				<h1>GRUPO 1</h1>
+				<p>Servidor Web &nbsp;&bull;&nbsp; Servidor de Correo &nbsp;&bull;&nbsp; Servidor SQL</p>
+				<nav>
+					<ul>
+						<li>
+							<a href="#" class="icon solid fa-phone" id="ver-contactos">
+								<span class="label">Teléfono</span>
+							</a>
+						</li>
+						<li><a href="#" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+					</ul>
+				</nav>
+			</header>
+
+			<!-- Tabla de contactos -->
+			<section>
+				<table id="tabla-contactos">
+					<thead>
+						<tr>
+							<th>Nombre</th>
+							<th>Teléfono</th>
+							<th>Dirección</th>
+							<th>Ocupación</th>
+							<th>Empresa</th>
+						</tr>
+					</thead>
+					<tbody id="tabla-body">
+						<!-- Se insertan los contactos desde JS -->
+					</tbody>
+				</table>
+			</section>
+
+			<!-- Footer -->
+			<footer id="footer">
+				<span class="copyright">&copy; UNIVERSIDAD TECNOLOGICA DE HONDURAS <a href="http://html5up.net">  ISO -II</a>.</span>
+			</footer>
+
+		</div>
+	</div>
+
+	<script>
+		window.onload = function() { document.body.classList.remove('is-preload'); }
+		window.ontouchmove = function() { return false; }
+		window.onorientationchange = function() { document.body.scrollTop = 0; }
+
+		// Mostrar la tabla de contactos
+		document.getElementById("ver-contactos").addEventListener("click", function (e) {
+			e.preventDefault(); // Evitar que recargue la página
+
+			fetch("contactos.php")
+				.then(res => res.json())
+				.then(data => {
+					const tbody = document.getElementById("tabla-body");
+					tbody.innerHTML = "";
+					data.forEach(c => {
+						let fila = `<tr>
+							<td>${c.nombre}</td>
+							<td>${c.telefono}</td>
+							<td>${c.direccion}</td>
+							<td>${c.ocupacion}</td>
+							<td>${c.empresa}</td>
+						</tr>`;
+						tbody.innerHTML += fila;
+					});
+					document.getElementById("tabla-contactos").style.display = "table";
+				})
+				.catch(err => {
+					alert("Error al cargar contactos: " + err);
+				});
+		});
+	</script>
+</body>
+</html>
